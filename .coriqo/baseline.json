@@ -1,0 +1,37 @@
+{
+  "baseline_sha256": "v1:d8867dea4425e4339f469e915662d04ac93a7b45d219660b230de06ecf22643b",
+  "baseline_version": 3,
+  "checks": {
+    "ask_for_sensitive": true,
+    "baseline_files": true,
+    "hooks_listed": true,
+    "mcp_registered": true,
+    "no_blanket_shell": true,
+    "no_bypass_mode": true,
+    "no_env_override": true,
+    "no_inline_credential": true,
+    "owners_cover": true,
+    "protected_paths": true,
+    "review_required": true
+  },
+  "schema": 1,
+  "template": {
+    "ask_rules": [
+      "Bash(git push:*)",
+      "Bash(rm -rf:*)",
+      "Bash(terraform apply:*)",
+      "Bash(kubectl delete:*)"
+    ],
+    "protected_paths": [
+      ".env*",
+      "secrets/**",
+      "production/credentials/**"
+    ],
+    "rule_files": [
+      {
+        "body": "# Protected files\n\nDo not read, print or copy the files that `.claude/settings.json` denies.\nAsk the person before pushing, deleting files or changing infrastructure.\n",
+        "name": "coriqo-protected-files.md"
+      }
+    ]
+  }
+}
